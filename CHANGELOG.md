@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/slice-soft/ss-keel-mongo/compare/v1.6.0...v1.7.0) (2026-04-22)
+
+
+### Features
+
+* add MongoDB setup and configuration steps to keel-addon.json ([#26](https://github.com/slice-soft/ss-keel-mongo/issues/26)) ([b2348e3](https://github.com/slice-soft/ss-keel-mongo/commit/b2348e3010b718c82f8e41a5be293dda5ce605bb))
+
 ## [1.6.0](https://github.com/slice-soft/ss-keel-mongo/compare/v1.5.1...v1.6.0) (2026-03-25)
 
 
