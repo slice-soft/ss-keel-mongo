@@ -18,6 +18,9 @@ Official MongoDB addon for Keel — document-first persistence via the official 
 It keeps the same high-level repository contract used in Keel, but with Mongo-native behavior:
 collection-first workflows, document filters, nested fields, and optional schema flexibility.
 
+Current stable release: `v1.7.0` (2026-04-22)  
+Full documentation: [docs.keel-go.dev/en/addons/ss-keel-mongo](https://docs.keel-go.dev/en/addons/ss-keel-mongo/)
+
 ---
 
 ## Installation
@@ -219,7 +222,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 - Website: [keel-go.dev](https://keel-go.dev)
 - GitHub: [github.com/slice-soft/ss-keel-mongo](https://github.com/slice-soft/ss-keel-mongo)
-- Documentation: [docs.keel-go.dev](https://docs.keel-go.dev)
+- Documentation: [docs.keel-go.dev/en/addons/ss-keel-mongo](https://docs.keel-go.dev/en/addons/ss-keel-mongo/)
 
 ---
 
