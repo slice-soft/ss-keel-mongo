@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/slice-soft/ss-keel-mongo/compare/v1.7.0...v1.7.1) (2026-05-08)
+
+
+### Bug Fixes
+
+* update logger type in setupMongo function for consistency ([#31](https://github.com/slice-soft/ss-keel-mongo/issues/31)) ([2a763f3](https://github.com/slice-soft/ss-keel-mongo/commit/2a763f3cfba55b6405367da414e3dd973e438048))
+
 ## [1.7.0](https://github.com/slice-soft/ss-keel-mongo/compare/v1.6.0...v1.7.0) (2026-04-22)
 
 
