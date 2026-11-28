@@ -9,6 +9,9 @@
     "resources": [
         "mongodb"
     ],
+    "panel": {
+        "register": "mongoClient"
+    },
     "steps": [
         {
             "type": "go_get",
