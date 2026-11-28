@@ -31,7 +31,7 @@ func newTestDriverClient(t *testing.T) *mongodriver.Client {
 // fakeLogger satisfies the Logger interface for testing.
 type fakeLogger struct{ called bool }
 
-func (l *fakeLogger) Info(format string, args ...interface{}) { l.called = true }
+func (l *fakeLogger) Info(format string, args ...interface{})  { l.called = true }
 func (l *fakeLogger) Warn(format string, args ...interface{})  {}
 func (l *fakeLogger) Error(format string, args ...interface{}) {}
 func (l *fakeLogger) Debug(format string, args ...interface{}) {}

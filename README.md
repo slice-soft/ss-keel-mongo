@@ -198,6 +198,21 @@ Response includes:
 
 ---
 
+## 🔭 Command tracing
+
+Every MongoDB command emits an OpenTelemetry client span — `find posts`,
+`insert posts`, `aggregate posts` — as a child of the request span when the
+operation runs with the request context (the generated repositories pass it).
+Spans carry `db.system=mongodb`, `db.namespace`, `db.collection.name` and
+`db.operation.name`. The command document (filters, inserted documents) is
+never recorded. Connection housekeeping (`hello`, `ping`, auth) is not traced.
+
+The spans go to the global tracer provider, so they appear as soon as
+`ss-keel-otel` is enabled and cost nothing otherwise. Set
+`mongo.disable-tracing=true` to turn them off.
+
+---
+
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup and repository-specific rules.
