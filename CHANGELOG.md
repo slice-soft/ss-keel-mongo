@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/slice-soft/ss-keel-mongo/compare/v1.7.1...v1.8.0) (2026-11-28)
+
+
+### Features
+
+* OpenTelemetry span per command ([#34](https://github.com/slice-soft/ss-keel-mongo/issues/34)) ([7470d2f](https://github.com/slice-soft/ss-keel-mongo/commit/7470d2f9184cd4bccf82dbb38a4acf50f15377bf))
+
 ## [1.7.1](https://github.com/slice-soft/ss-keel-mongo/compare/v1.7.0...v1.7.1) (2026-05-08)
 
 
