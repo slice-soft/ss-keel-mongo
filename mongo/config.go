@@ -34,7 +34,11 @@ type Config struct {
 	AppName                string `keel:"app.name"`
 	SkipPing               bool
 	ClientOptions          *options.ClientOptions
-	Logger                 contracts.Logger
+	// DisableTracing turns off the OpenTelemetry span emitted per command.
+	// Spans go to the global tracer provider (set by ss-keel-otel); with no
+	// provider installed they are no-ops.
+	DisableTracing bool `keel:"mongo.disable-tracing"`
+	Logger         contracts.Logger
 }
 
 func (cfg *Config) withDefaults() {

@@ -36,7 +36,7 @@ func New(cfg Config) (*Client, error) {
 		case events <- e:
 		default:
 		}
-	})
+	}, !cfg.DisableTracing)
 	clientOpts := buildClientOptions(cfg)
 	clientOpts.SetMonitor(mon.asCommandMonitor())
 
