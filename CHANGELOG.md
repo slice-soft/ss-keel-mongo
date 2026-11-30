@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/slice-soft/ss-keel-mongo/compare/v1.9.0...v1.9.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* Create and Update fill EntityBase ([#38](https://github.com/slice-soft/ss-keel-mongo/issues/38)) ([828adf6](https://github.com/slice-soft/ss-keel-mongo/commit/828adf6b90c9b6569944597af831dd4b888df2ca))
+
 ## [1.9.0](https://github.com/slice-soft/ss-keel-mongo/compare/v1.8.0...v1.9.0) (2026-11-30)
 
 
