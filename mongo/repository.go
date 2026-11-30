@@ -272,6 +272,9 @@ func (r *MongoRepository[T, ID]) Create(ctx context.Context, entity *T) error {
 	if entity == nil {
 		return errors.New("entity is required")
 	}
+	if h, ok := any(entity).(interface{ OnCreate() }); ok {
+		h.OnCreate()
+	}
 
 	_, err := r.collection.InsertOne(ctx, entity)
 	return err
@@ -287,6 +290,7 @@ func (r *MongoRepository[T, ID]) Update(ctx context.Context, id ID, entity *T) e
 	if entity == nil {
 		return errors.New("entity is required")
 	}
+	touch(entity)
 
 	filter, err := r.idFilter(id)
 	if err != nil {
@@ -311,6 +315,7 @@ func (r *MongoRepository[T, ID]) Patch(ctx context.Context, id ID, patch *T) err
 	if patch == nil {
 		return errors.New("patch is required")
 	}
+	touch(patch)
 
 	filter, err := r.idFilter(id)
 	if err != nil {
@@ -393,4 +398,12 @@ func normalizePageQuery(q httpx.PageQuery) httpx.PageQuery {
 		q.Limit = 100
 	}
 	return q
+}
+
+// touch calls OnUpdate on entities that embed EntityBase, so updated_at moves
+// on every Update and Patch.
+func touch(entity any) {
+	if h, ok := entity.(interface{ OnUpdate() }); ok {
+		h.OnUpdate()
+	}
 }

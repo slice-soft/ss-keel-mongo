@@ -152,7 +152,7 @@ type EntityBase struct {
 `CreatedAt` and `UpdatedAt` store Unix **milliseconds**. Call the two helpers to stamp timestamps — the generated repository does this automatically:
 
 ```go
-entity.OnCreate() // sets CreatedAt and UpdatedAt — call before inserting
+entity.OnCreate() // sets ID (if empty), CreatedAt and UpdatedAt; MongoRepository.Create calls it
 entity.OnUpdate() // sets only UpdatedAt — call before updating
 ```
 
