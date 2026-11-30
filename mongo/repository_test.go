@@ -743,3 +743,31 @@ func TestNewRepository_NilOptionIsIgnored(t *testing.T) {
 		t.Fatal("expected non-nil repository even with nil option")
 	}
 }
+
+func TestMongoRepository_FindPageFiltersCountsAndPages(t *testing.T) {
+	fake := &fakeCollection{countResult: 42, findResult: &fakeCursor{}}
+	repo := newRepository[repoUser, string](fake)
+
+	tenant := bson.M{"tenant_id": "t-1"}
+	page, err := repo.FindPage(context.Background(), tenant, httpx.PageQuery{Page: 3, Limit: 10},
+		options.Find().SetSort(bson.D{{Key: "at", Value: -1}}).SetProjection(bson.M{"ip": 0}).SetLimit(999))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(fake.lastFindFilt, tenant) {
+		t.Fatalf("find filter = %#v", fake.lastFindFilt)
+	}
+	if page.Total != 42 || page.Page != 3 || page.Limit != 10 {
+		t.Fatalf("page = %+v", page)
+	}
+	if page.Data == nil {
+		t.Fatal("empty page must be [] not null")
+	}
+	opt := fake.lastFindOpts[0]
+	if *opt.Skip != 20 || *opt.Limit != 10 {
+		t.Fatalf("skip/limit = %d/%d; paging must win over opts", *opt.Skip, *opt.Limit)
+	}
+	if !reflect.DeepEqual(opt.Sort, bson.D{{Key: "at", Value: -1}}) || opt.Projection == nil {
+		t.Fatalf("caller options lost: sort=%v projection=%v", opt.Sort, opt.Projection)
+	}
+}

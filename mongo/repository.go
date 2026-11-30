@@ -185,32 +185,41 @@ func (r *MongoRepository[T, ID]) FindByID(ctx context.Context, id ID) (*T, error
 
 // FindAll returns paginated documents from the collection.
 func (r *MongoRepository[T, ID]) FindAll(ctx context.Context, q httpx.PageQuery) (httpx.Page[T], error) {
+	return r.FindPage(ctx, nil, q)
+}
+
+// FindPage returns one page of the documents matching filter, with the total
+// count of matches. Use it instead of FindAll whenever the collection is
+// shared — e.g. pass bson.M{"tenant_id": tenantID} in a multi-tenant app.
+// An empty page has Data [] (never null).
+func (r *MongoRepository[T, ID]) FindPage(ctx context.Context, filter interface{}, q httpx.PageQuery, opts ...*options.FindOptions) (httpx.Page[T], error) {
 	if err := r.ensureReady(); err != nil {
 		return httpx.Page[T]{}, err
 	}
 
 	q = normalizePageQuery(q)
-	filter := bson.D{}
+	f := normalizeFilter(filter)
 
-	total, err := r.collection.CountDocuments(ctx, filter)
+	total, err := r.collection.CountDocuments(ctx, f)
 	if err != nil {
 		return httpx.Page[T]{}, err
 	}
 
-	findOpts := options.Find().
-		SetSkip(int64((q.Page - 1) * q.Limit)).
-		SetLimit(int64(q.Limit))
+	base := options.Find()
 	if r.defaultSort != nil {
-		findOpts.SetSort(r.defaultSort)
+		base.SetSort(r.defaultSort)
 	}
+	findOpts := options.MergeFindOptions(append([]*options.FindOptions{base}, opts...)...)
+	// Paging wins over any Skip/Limit in opts.
+	findOpts.SetSkip(int64((q.Page - 1) * q.Limit)).SetLimit(int64(q.Limit))
 
-	cursor, err := r.collection.Find(ctx, filter, findOpts)
+	cursor, err := r.collection.Find(ctx, f, findOpts)
 	if err != nil {
 		return httpx.Page[T]{}, err
 	}
 	defer cursor.Close(ctx)
 
-	var items []T
+	items := []T{}
 	if err := cursor.All(ctx, &items); err != nil {
 		return httpx.Page[T]{}, err
 	}
@@ -247,7 +256,7 @@ func (r *MongoRepository[T, ID]) FindMany(ctx context.Context, filter interface{
 	}
 	defer cursor.Close(ctx)
 
-	var items []T
+	items := []T{}
 	if err := cursor.All(ctx, &items); err != nil {
 		return nil, err
 	}
