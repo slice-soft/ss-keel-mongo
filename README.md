@@ -5,7 +5,7 @@ Official MongoDB addon for Keel — document-first persistence via the official 
 
 [![CI](https://github.com/slice-soft/ss-keel-mongo/actions/workflows/ci.yml/badge.svg)](https://github.com/slice-soft/ss-keel-mongo/actions)
 [![Release](https://img.shields.io/github/v/release/slice-soft/ss-keel-mongo)](https://github.com/slice-soft/ss-keel-mongo/releases)
-![Go](https://img.shields.io/badge/Go-1.25+-00ADD8?logo=go&logoColor=white)
+![Go](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go&logoColor=white)
 [![Go Report Card](https://goreportcard.com/badge/github.com/slice-soft/ss-keel-mongo)](https://goreportcard.com/report/github.com/slice-soft/ss-keel-mongo)
 [![Go Reference](https://pkg.go.dev/badge/github.com/slice-soft/ss-keel-mongo.svg)](https://pkg.go.dev/github.com/slice-soft/ss-keel-mongo)
 ![License](https://img.shields.io/badge/License-MIT-green)
