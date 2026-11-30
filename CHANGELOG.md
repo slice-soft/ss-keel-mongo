@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/slice-soft/ss-keel-mongo/compare/v1.9.1...v1.10.0) (2026-11-30)
+
+
+### Features
+
+* require Go 1.26 ([#40](https://github.com/slice-soft/ss-keel-mongo/issues/40)) ([439bb29](https://github.com/slice-soft/ss-keel-mongo/commit/439bb292b0a9ac9b3da19509229ad2a49a6aa4c0))
+
 ## [1.9.1](https://github.com/slice-soft/ss-keel-mongo/compare/v1.9.0...v1.9.1) (2026-11-30)
 
 
