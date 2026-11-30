@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/slice-soft/ss-keel-mongo/compare/v1.8.0...v1.9.0) (2026-11-30)
+
+
+### Features
+
+* FindPage paginates a filtered query ([#36](https://github.com/slice-soft/ss-keel-mongo/issues/36)) ([67d065f](https://github.com/slice-soft/ss-keel-mongo/commit/67d065fc892ed5da0949d99856967e9eefa7b3d1))
+
 ## [1.8.0](https://github.com/slice-soft/ss-keel-mongo/compare/v1.7.1...v1.8.0) (2026-11-28)
 
 
