@@ -771,3 +771,32 @@ func TestMongoRepository_FindPageFiltersCountsAndPages(t *testing.T) {
 		t.Fatalf("caller options lost: sort=%v projection=%v", opt.Sort, opt.Projection)
 	}
 }
+
+type stampedDoc struct {
+	EntityBase `bson:",inline"`
+	Name       string `bson:"name,omitempty"`
+}
+
+// Create and Update fill EntityBase like the GORM addon does: an entity whose
+// ID stays empty gets an ObjectID from MongoDB, which a string ID cannot decode.
+func TestMongoRepository_FillsEntityBase(t *testing.T) {
+	fake := &fakeCollection{}
+	repo := newRepository[stampedDoc, string](fake)
+
+	doc := &stampedDoc{Name: "ana"}
+	if err := repo.Create(context.Background(), doc); err != nil {
+		t.Fatal(err)
+	}
+	if doc.ID == "" || doc.CreatedAt == 0 || doc.UpdatedAt == 0 {
+		t.Fatalf("Create did not fill EntityBase: %+v", doc.EntityBase)
+	}
+
+	patch := &stampedDoc{Name: "ana maría"}
+	if err := repo.Patch(context.Background(), doc.ID, patch); err != nil {
+		t.Fatal(err)
+	}
+	set := fake.lastUpdateDoc.(bson.M)["$set"].(bson.M)
+	if set["updated_at"] == nil || set["created_at"] != nil {
+		t.Fatalf("Patch must move updated_at and leave created_at: %v", set)
+	}
+}
