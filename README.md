@@ -103,7 +103,8 @@ repo := mongo.NewRepository[User, string](client, "users")
 Standard methods:
 
 - `FindByID(ctx, id)`
-- `FindAll(ctx, mongo.PageQuery{Page: 1, Limit: 20})`
+- `FindAll(ctx, mongo.PageQuery{Page: 1, Limit: 20})` — every document of the collection
+- `FindPage(ctx, bson.M{"tenant_id": id}, q, opts...)` — a page of the documents matching a filter, with the total (use it for shared or multi-tenant collections)
 - `Create(ctx, &entity)`
 - `Update(ctx, id, &entity)`
 - `Patch(ctx, id, &entity)`
@@ -194,7 +195,6 @@ Response includes:
 
 - No automatic migration layer (Mongo schema is application-driven).
 - No transaction helper abstraction yet (you can use driver sessions directly through `Collection()` / `Native()`).
-- `FindAll` currently paginates over the whole collection; use custom filters for domain-specific listings.
 
 ---
 
