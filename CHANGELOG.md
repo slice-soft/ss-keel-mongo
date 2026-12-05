@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/slice-soft/ss-keel-mongo/compare/v1.10.0...v1.10.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** require ss-keel-core v0.17.0 ([#42](https://github.com/slice-soft/ss-keel-mongo/issues/42)) ([03daa2a](https://github.com/slice-soft/ss-keel-mongo/commit/03daa2ad1387c3b3892212e046255c1a0c90040a))
+
 ## [1.10.0](https://github.com/slice-soft/ss-keel-mongo/compare/v1.9.1...v1.10.0) (2026-11-30)
 
 
